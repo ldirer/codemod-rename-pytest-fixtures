@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from codemods.template.tool import collect_files
+from rename_pytest_fixtures.tool import collect_files
 
 
 def test_collect_files_baseline(tmp_path):
@@ -13,7 +13,7 @@ def test_collect_files_baseline(tmp_path):
     files = collect_files(str(tmp_path))
     file_names = {Path(f).name for f in files}
 
-    assert len(files) == 3
+    assert len(files) == 3  # noqa: PLR2004
     assert file_names == {"module1.py", "module2.pyi", "module3.py"}
 
 
@@ -29,7 +29,7 @@ def test_exclude_directories(tmp_path):
 
     # Single exclusion
     files = collect_files(str(tmp_path), exclude=[str(tmp_path / "tests")])
-    assert len(files) == 3
+    assert len(files) == 3  # noqa: PLR2004
 
     # Multiple exclusions
     files = collect_files(str(tmp_path), exclude=[str(tmp_path / "tests"), str(tmp_path / "build")])

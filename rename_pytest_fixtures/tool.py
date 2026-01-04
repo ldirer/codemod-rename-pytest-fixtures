@@ -5,8 +5,7 @@ import re
 import libcst as cst
 from libcst import CSTVisitorT
 
-from .transformer import SQLAlchemyV2SyntaxTransformer
-from .transformer import TransformError
+from rename_pytest_fixtures.transformer import Transformer
 
 
 def transform_file(visitor: CSTVisitorT, filename: str) -> None:
@@ -19,11 +18,7 @@ def transform_file(visitor: CSTVisitorT, filename: str) -> None:
         print(f"{filename} failed parse: {e!s}")
         return
 
-    try:
-        visited_tree = source_tree.visit(visitor)
-    except TransformError as e:
-        print(f"{filename} failed transform: {e!s}")
-        return
+    visited_tree = source_tree.visit(visitor)
 
     if not visited_tree.deep_equals(source_tree):
         with open(filename, "w") as python_file:
@@ -98,7 +93,7 @@ def main() -> None:
         python_files += collect_files(path, exclude=args.exclude)
 
     for python_file in python_files:
-        transform_file(SQLAlchemyV2SyntaxTransformer(), python_file)
+        transform_file(Transformer(), python_file)
 
 
 if __name__ == "__main__":

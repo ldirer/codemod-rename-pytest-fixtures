@@ -1,5 +1,4 @@
-"""originally copied from https://github.com/seatgeek/tornado-async-transformer
-"""
+"""originally copied from https://github.com/seatgeek/tornado-async-transformer"""
 
 import os
 from typing import Any
@@ -21,7 +20,7 @@ def collect_test_cases() -> tuple[Any, ...]:
         if not {"before.py", "after.py"} <= set(files):
             continue
 
-        test_case_name = os.path.basename(root).replace("_", " ")
+        test_case_name = os.path.basename(root)
 
         with open(os.path.join(root, "before.py")) as before_file:
             before = before_file.read()
